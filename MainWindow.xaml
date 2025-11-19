@@ -1,0 +1,59 @@
+﻿<Window x:Class="CasinoTeacher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:g="clr-namespace:CasinoTeacher.Game"
+        xmlns:local="clr-namespace:CasinoTeacher"
+        mc:Ignorable="d"
+         Title="WPF Casino" Width="900" Height="600"
+        Background="#111827" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Fejléc -->
+        <TextBlock Text="WPF Casino" Foreground="White" FontSize="28" FontWeight="Bold" />
+
+        <!-- Játékterület -->
+        <Border Grid.Row="1" CornerRadius="16" Background="#1F2937" Padding="20" >
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+        
+
+                <g:SlotMachineControl x:Name="Slot" />
+
+                <!-- Státusz sáv -->
+                <DockPanel Grid.Row="1" Margin="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" >
+                        <TextBlock Text="Egyenleg: " Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtBalance" Text="1000" Foreground="#A7F3D0" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0,20,0"/>
+                        <TextBlock Text="Tét: " Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtBet" Text="100" Foreground="#FDE68A" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0,20,0"/>
+                        <TextBlock Text="Nyeremény: " Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtWin" Text="0" Foreground="#93C5FD" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0,20,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnBetMinus" Content="−" Width="36" Height="36" Margin="0,0,6,0" Click="BtnBetMinus_Click"/>
+                        <Button x:Name="BtnBetPlus" Content="+" Width="36" Height="36" Margin="0,0,16,0" Click="BtnBetPlus_Click"/>
+                        <Button x:Name="BtnAddCredit" Content="+500 kredit" Height="36" Margin="0,0,16,0" Click="BtnAddCredit_Click"/>
+                        <Button x:Name="BtnSpin" Content="SPIN" Height="36" Width="120" Background="#10B981" Foreground="Black" FontWeight="Bold" Click="BtnSpin_Click"/>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <!-- Lábléc bővíthetőséghez -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+            <TextBlock Text="Későbbi játékok helye: " Foreground="White" />
+            <TextBlock Text="Blackjack, Rulett, Videó póker..." Foreground="#9CA3AF"/>
+        </StackPanel>
+    </Grid>
+</Window>
